@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#F6FAF7,#0B1A13);--card:light-dark(#FFFFFF,#12261C);--ink:light-dark(#18231D,#E7F1EA);--mut:light-dark(#5E6B64,#9DB3A6);--line:light-dark(#DDE8E1,#21392C);--g:#17734A;--gd:light-dark(#0F3D2B,#0A2E20);--gold:#F2B705;--red:light-dark(#C0392B,#FF8A7A);--soft:light-dark(#EAF6EF,#183424);--cream:light-dark(#FFF6DA,#2E2810)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:72px}
 h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.15;margin:0}
 header{background:var(--gd);color:#fff;padding:18px max(5vw,16px) 22px}
 header small{color:var(--gold);font-weight:700;font-family:Poppins}
@@ -53,7 +53,7 @@ button{font:600 16px Poppins,sans-serif;border:0;border-radius:12px;min-height:4
 .wk{font:700 12px Poppins;color:var(--g);display:block;margin-top:2px}
 .total{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-weight:600}
 .total b{white-space:nowrap}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.08);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px max(6px,env(safe-area-inset-left)) 6px max(6px,env(safe-area-inset-right))}
 nav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mut);font:600 12px Poppins;padding:6px 2px;border-radius:10px;min-height:52px;justify-content:center}
 nav a.on{color:var(--g);background:var(--soft)}
 nav svg{width:22px;height:22px}
@@ -67,6 +67,12 @@ nav svg{width:22px;height:22px}
   <h1 id="ttl">Minhas dívidas</h1>
   <p>Seus dados ficam salvos só neste aparelho.</p>
 </header>
+<nav>
+  <a href="#dividas" data-v="dividas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Dívidas</a>
+  <a href="#liberdade" data-v="liberdade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4M5 4l12 4-12 4"/></svg>Liberdade</a>
+  <a href="#orcamento" data-v="orcamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg>Orçamento</a>
+  <a href="#checklist" data-v="checklist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>Checklists</a>
+</nav>
 <main>
 <section class="view" id="v-dividas">
   <div class="card">
@@ -131,12 +137,6 @@ nav svg{width:22px;height:22px}
 <p class="foot">Material educativo. Não substitui consultoria financeira ou jurídica.</p>
 </main>
 
-<nav>
-  <a href="#dividas" data-v="dividas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Dívidas</a>
-  <a href="#liberdade" data-v="liberdade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4M5 4l12 4-12 4"/></svg>Liberdade</a>
-  <a href="#orcamento" data-v="orcamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg>Orçamento</a>
-  <a href="#checklist" data-v="checklist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>Checklists</a>
-</nav>
 
 <script>
 {
