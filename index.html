@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferramentas do Kit 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, prático, encorajador — uma ferramenta de dinheiro que dá esperança
+   IDEA: o "caderninho de contas" do kit, agora no bolso
+   PICTURE: a data do Dia da Liberdade em destaque + gráfico da dívida caindo
+   COLOUR and TYPE: verde-escuro do e-book, dourado de destaque; Poppins + Inter
+   LAYOUT: uma coluna para celular, abas fixas embaixo, cartões grandes de toque */
+:root{color-scheme:light dark;--bg:light-dark(#F6FAF7,#0B1A13);--card:light-dark(#FFFFFF,#12261C);--ink:light-dark(#18231D,#E7F1EA);--mut:light-dark(#5E6B64,#9DB3A6);--line:light-dark(#DDE8E1,#21392C);--g:#17734A;--gd:light-dark(#0F3D2B,#0A2E20);--gold:#F2B705;--red:light-dark(#C0392B,#FF8A7A);--soft:light-dark(#EAF6EF,#183424);--cream:light-dark(#FFF6DA,#2E2810)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.15;margin:0}
+header{background:var(--gd);color:#fff;padding:18px max(5vw,16px) 22px}
+header small{color:var(--gold);font-weight:700;font-family:Poppins}
+header h1{font-size:clamp(22px,5vw,30px);margin-top:4px}
+header p{margin:6px 0 0;color:#CDE9D8;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px)}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{font-size:20px;margin-bottom:6px}.card h3{font-size:16px;margin-bottom:8px}
+.mut{color:var(--mut);font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+button{font:600 16px Poppins,sans-serif;border:0;border-radius:12px;min-height:48px;padding:10px 16px;cursor:pointer}
+.bp{background:var(--g);color:#fff;width:100%}.bs{background:var(--soft);color:var(--ink)}.bx{background:transparent;color:var(--red);min-height:40px;padding:6px 10px;font-size:14px}
+.debt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.rank{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:800 15px Poppins}
+.rank.one{background:var(--gold);color:#0F3D2B}
+.debt b{display:block}.debt .acts{grid-column:2;display:flex;gap:6px}.debt .acts .bx{background:var(--soft);color:var(--ink);font-weight:600}.debt .acts .bx[data-x]{color:var(--red)}.debt .done{opacity:.55;text-decoration:line-through}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--cream);color:light-dark(#8A5A00,#F2B705)}
+.seg{display:flex;gap:8px;margin:8px 0 12px}.seg button{flex:1;background:var(--soft);color:var(--ink);min-height:44px;font-size:15px}.seg button.on{background:var(--g);color:#fff}
+.hero{background:var(--gd);color:#fff;border-radius:18px;padding:20px;margin-bottom:14px}
+.hero .k{color:#CDE9D8;font-size:14px}.hero .big{font:800 clamp(34px,10vw,52px)/1.05 Poppins;color:var(--gold);margin:4px 0}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.duo div{background:rgba(255,255,255,.08);border-radius:12px;padding:10px}.duo b{display:block;font:700 18px Poppins;white-space:nowrap}
+.fig{position:relative;height:200px;margin-top:8px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.warn{background:light-dark(#FDECEA,#3A1714);color:var(--red);border-radius:12px;padding:12px;font-weight:600;font-size:15px;margin-top:10px}
+.ok{background:var(--soft);border-radius:12px;padding:12px;font-size:15px;margin-top:10px}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:8px 0 2px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--gold))}
+.chk{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:transparent;color:var(--ink);font:500 16px Inter,sans-serif;padding:12px 4px;border-top:1px solid var(--line);border-radius:0;min-height:52px}
+.box{flex:none;width:26px;height:26px;border-radius:7px;border:2.5px solid var(--g);display:grid;place-items:center;margin-top:1px}
+.chk.on .box{background:var(--g)}.chk.on .box::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk.on span:last-child{color:var(--mut)}
+.wk{font:700 12px Poppins;color:var(--g);display:block;margin-top:2px}
+.total{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-weight:600}
+.total b{white-space:nowrap}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mut);font:600 12px Poppins;padding:6px 2px;border-radius:10px;min-height:52px;justify-content:center}
+nav a.on{color:var(--g);background:var(--soft)}
+nav svg{width:22px;height:22px}
+.foot{font-size:13px;color:var(--mut);text-align:center;margin:18px 0}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+</head>
+<body>
+<header>
+  <small>Kit Ano Novo Sem Dívidas 2027</small>
+  <h1 id="ttl">Minhas dívidas</h1>
+  <p>Seus dados ficam salvos só neste aparelho.</p>
+</header>
+<main>
+<section class="view" id="v-dividas">
+  <div class="card">
+    <h2>Cadastre suas dívidas</h2>
+    <p class="mut">Use o Registrato, o Serasa e as faturas (capítulo 2 do e-book). Os juros ficam na fatura ou no contrato: procure "CET" ou "juros ao mês".</p>
+    <form id="fd">
+      <label for="dn">Credor (banco, loja)</label><input id="dn" required placeholder="Ex.: Banco X">
+      <label for="dt">Tipo</label>
+      <select id="dt"><option>Cartão de crédito</option><option>Cheque especial</option><option>Empréstimo pessoal</option><option>Consignado</option><option>Crediário / carnê</option><option>Financiamento</option><option>Contas atrasadas</option><option>Outro</option></select>
+      <div class="row">
+        <div><label for="dv">Valor devido (R$)</label><input id="dv" inputmode="decimal" required placeholder="2800"></div>
+        <div><label for="dj">Juros ao mês (%)</label><input id="dj" inputmode="decimal" required placeholder="12"></div>
+      </div>
+      <label for="dm">Parcela ou pagamento mínimo (R$)</label><input id="dm" inputmode="decimal" required placeholder="350">
+      <p style="margin:12px 0 0"><button class="bp" type="submit" id="dsave">Adicionar dívida</button></p>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Qual pagar primeiro?</h3>
+    <div class="seg" role="tablist"><button type="button" data-m="av" class="on">Avalanche</button><button type="button" data-m="bn">Bola de Neve</button></div>
+    <p class="mut" id="mexp"></p>
+    <div id="dl"></div>
+    <div class="total"><span>Total devido</span><b id="dtot">R$ 0,00</b></div>
+    <div class="total"><span>Juros estimados por mês</span><b id="djur">R$ 0,00</b></div>
+    <p id="empty" class="mut">Nenhuma dívida ainda. <button type="button" class="bs" id="ex" style="width:100%;margin-top:8px">Ver um exemplo preenchido</button></p>
+  </div>
+</section>
+
+<section class="view" id="v-liberdade">
+  <div class="hero">
+    <div class="k">Você fica livre das dívidas em</div>
+    <div class="big" id="lday">—</div>
+    <div class="k" id="lsub">Cadastre suas dívidas e diga quanto consegue pagar por mês.</div>
+    <div class="duo"><div><span class="k">Meses até quitar</span><b id="lmes">—</b></div><div><span class="k">Juros que vai pagar</span><b id="ljur">—</b></div></div>
+  </div>
+  <div class="card">
+    <label for="lb">Quanto consigo pagar por mês, somando todas as dívidas (R$)</label>
+    <input id="lb" inputmode="decimal" placeholder="800">
+    <p class="mut" id="lhint"></p>
+    <label for="ls">Mês em que vou começar</label><input id="ls" type="month">
+    <div class="seg"><button type="button" data-m="av" class="on">Avalanche</button><button type="button" data-m="bn">Bola de Neve</button></div>
+    <div id="lmsg"></div>
+  </div>
+  <div class="card"><h3>Quanto você ainda vai dever, mês a mês</h3><div class="fig" id="fig"><svg id="ch" aria-label="Gráfico da dívida caindo"></svg></div><p class="mut">Simulação educativa: considera juros fixos e pagamentos todo mês. Descontos em acordos podem fazer você sair antes.</p></div>
+</section>
+
+<section class="view" id="v-orcamento">
+  <div class="card">
+    <h2>Orçamento do mês</h2>
+    <p class="mut">Anote o que entra e o que sai. A linha mais importante é o que sobra: o seu dinheiro de ataque.</p>
+    <div id="ob"></div>
+    <div class="total"><span>Entradas</span><b id="oe">R$ 0,00</b></div>
+    <div class="total"><span>Saídas</span><b id="os">R$ 0,00</b></div>
+    <div class="total" style="font-size:18px"><span>Sobrou (ou faltou)</span><b id="oso">R$ 0,00</b></div>
+    <div id="omsg"></div>
+  </div>
+</section>
+
+<section class="view" id="v-checklist">
+  <div id="cl"></div>
+</section>
+<p class="foot">Material educativo. Não substitui consultoria financeira ou jurídica.</p>
+</main>
+
+<nav>
+  <a href="#dividas" data-v="dividas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Dívidas</a>
+  <a href="#liberdade" data-v="liberdade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4M5 4l12 4-12 4"/></svg>Liberdade</a>
+  <a href="#orcamento" data-v="orcamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg>Orçamento</a>
+  <a href="#checklist" data-v="checklist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>Checklists</a>
+</nav>
+
+<script>
+{
+const KEY='kitSemDividas2027';
+const brl=v=>(isFinite(v)?v:0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=s=>{s=String(s||'').trim().replace(/\s/g,'').replace(/R\$/i,'');if(s.includes(',')){s=s.replace(/\./g,'').replace(',','.')}const n=parseFloat(s);return isFinite(n)?n:0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const CHECK={
+ 'Plano de 90 dias':[['Semana 1','Listar todas as dívidas (Registrato, Serasa e faturas)'],['Semana 1','Preencher o orçamento do mês com os gastos reais'],['Semana 1','Cortar ou pausar pelo menos 2 gastos variáveis'],['Semana 2','Parar de usar o cartão que está no rotativo'],['Semana 2','Escolher o método: Avalanche ou Bola de Neve'],['Semana 2','Descobrir quanto sobra por mês para atacar a dívida nº 1'],['Semana 3','Pedir proposta de parcelamento da fatura ou crédito mais barato'],['Semana 3','Consultar ofertas de acordo (Serasa Limpa Nome, Acordo Certo, programas oficiais)'],['Semana 4','Negociar a dívida nº 1 com os roteiros do e-book'],['Semana 4','Só aceitar acordo cuja parcela caiba no orçamento'],['Semanas 5 a 8','Pagar em dia todos os acordos e mínimos; dinheiro extra na dívida nº 1'],['Semanas 5 a 8','Buscar uma renda extra ou vender algo parado em casa'],['Semanas 5 a 8','Começar a reserva com qualquer valor, mesmo R$ 20 por mês'],['Semanas 9 a 12','Quitar ou avançar a dívida nº 1 e passar para a nº 2'],['Semanas 9 a 12','Revisar o orçamento e ajustar as metas de 2027'],['Semanas 9 a 12','Comemorar e registrar quanto você já reduziu de dívida']],
+ 'Checklist antes de aceitar o acordo':[[0,'A parcela cabe no meu orçamento, mesmo num mês ruim'],[0,'Sei o valor total que vou pagar no fim, e não só a parcela'],[0,'Sei o que acontece se eu atrasar uma parcela'],[0,'Recebi a proposta por escrito, com o meu nome e CPF'],[0,'Conferi o nome e o CNPJ de quem vai receber o pagamento'],[0,'Sei quando o meu nome sai dos cadastros de inadimplentes'],[0,'Guardei o protocolo e os comprovantes']],
+ 'Checklist final':[[0,'Listei todas as minhas dívidas'],[0,'Sei exatamente quanto devo no total'],[0,'Fiz o orçamento real de um mês'],[0,'Sei quanto sobra por mês para atacar as dívidas'],[0,'Congelei o cartão que estava no rotativo'],[0,'Cancelei ou pausei gastos desnecessários'],[0,'Escolhi meu método (Avalanche ou Bola de Neve)'],[0,'Pedi propostas de troca da dívida cara por uma mais barata'],[0,'Negociei a dívida número 1 e recebi o acordo por escrito'],[0,'Todas as parcelas cabem no meu orçamento'],[0,'Descobri meu Dia da Liberdade no simulador'],[0,'Comecei minha reserva de emergência'],[0,'Defini minhas metas de 2027'],[0,'Marquei na agenda o ritual mensal de 15 minutos']]
+};
+const ORC=[['Entradas',[['Salário / renda principal'],['Renda extra'],['Outras entradas']],1],['Gastos fixos',[['Moradia (aluguel/prestação)'],['Luz, água e gás'],['Internet e celular'],['Mercado'],['Transporte'],['Saúde / farmácia'],['Educação']],0],['Gastos variáveis',[['Lazer e saídas'],['Delivery e lanches'],['Roupas e compras'],['Assinaturas'],['Outros']],0],['Dívidas (parcelas e faturas)',[['Parcelas e mínimos das dívidas']],0],['Futuro',[['Reserva de emergência']],0]];
+let S={d:[],m:'av',b:'',s:'',o:{},c:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object')S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!S.s){const n=new Date();S.s=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')}
+const $=id=>document.getElementById(id);
+
+function active(){return S.d.map((d,i)=>({...d,i})).filter(d=>!d.q&&d.v>0)}
+function order(list,m){return [...list].sort(m==='av'?(a,b)=>b.r-a.r||a.i-b.i:(a,b)=>a.v-b.v||a.i-b.i)}
+function sim(list,budget,m){
+  const ds=order(list,m);let bal=ds.map(d=>d.v),paid=0,hist=[bal.reduce((a,b)=>a+b,0)];
+  for(let t=1;t<=600;t++){
+    const owed=ds.map((d,k)=>bal[k]*(1+d.r/100)),base=ds.map((d,k)=>Math.min(d.mn,owed[k]));
+    const A=Math.max(0,budget-base.reduce((a,b)=>a+b,0));let used=0;
+    bal=ds.map((d,k)=>{const p=Math.min(owed[k],base[k]+Math.max(0,A-used));used+=p-base[k];paid+=p;return Math.max(0,owed[k]-p)});
+    const tot=bal.reduce((a,b)=>a+b,0);hist.push(tot);
+    if(tot<=0.01)return{months:t,paid,hist};
+  }
+  return{months:null,paid,hist};
+}
+
+function renderDebts(){
+  const act=active(),ord=order(act,S.m),pos={};ord.forEach((d,k)=>pos[d.i]=k+1);
+  $('mexp').textContent=S.m==='av'?'Avalanche: juros mais altos primeiro. É o que economiza mais.':'Bola de Neve: menor dívida primeiro. Dá vitórias rápidas.';
+  document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.m)));
+  const rows=S.d.map((d,i)=>({d,i})).sort((a,b)=>(pos[a.i]||99)-(pos[b.i]||99));
+  $('dl').innerHTML=rows.map(({d,i})=>`<div class="debt"><div class="rank ${pos[i]===1?'one':''}">${d.q?'✓':(pos[i]||'')}</div><div class="${d.q?'done':''}"><b>${esc(d.n)}</b><span class="mut">${esc(d.t)} · ${brl(d.v)} · ${String(d.r).replace('.',',')}% ao mês · mínimo ${brl(d.mn)}</span>${pos[i]===1?' <span class="tag">ataque esta</span>':''}</div><div class="acts"><button class="bx" data-q="${i}">${d.q?'Reabrir':'Quitei'}</button><button class="bx" data-x="${i}">Apagar</button></div></div>`).join('');
+  $('dtot').textContent=brl(act.reduce((a,d)=>a+d.v,0));
+  $('djur').textContent=brl(act.reduce((a,d)=>a+d.v*d.r/100,0));
+  $('empty').style.display=S.d.length?'none':'block';
+}
+function renderLib(){
+  const act=active(),mins=act.reduce((a,d)=>a+d.mn,0),b=num(S.b);
+  $('lb').value=S.b;$('ls').value=S.s;
+  $('lhint').textContent=act.length?`Soma dos mínimos: ${brl(mins)}. Dica: some aos mínimos o valor que sobrou no seu orçamento.`:'';
+  const msg=$('lmsg');msg.innerHTML='';
+  if(!act.length||!b){$('lday').textContent='—';$('lmes').textContent='—';$('ljur').textContent='—';$('lsub').textContent=act.length?'Diga quanto consegue pagar por mês.':'Cadastre suas dívidas na aba Dívidas.';draw(null);return}
+  if(b<mins)msg.innerHTML=`<div class="warn">O valor mensal é menor que a soma dos mínimos (${brl(mins)}). Negocie as parcelas ou aumente o valor.</div>`;
+  const r=sim(act,b,S.m),o=sim(act,b,S.m==='av'?'bn':'av'),tot=act.reduce((a,d)=>a+d.v,0);
+  if(r.months){const[y,m]=S.s.split('-').map(Number),dt=new Date(y,m-1+r.months-1,1);
+    $('lday').textContent=MESES[dt.getMonth()]+' de '+dt.getFullYear();$('lmes').textContent=r.months+(r.months===1?' mês':' meses');
+    $('ljur').textContent=brl(Math.max(0,r.paid-tot));$('lsub').textContent=`Pagando ${brl(b)} por mês, pelo método ${S.m==='av'?'Avalanche':'Bola de Neve'}.`;
+    if(o.months){const diff=(o.paid-tot)-(r.paid-tot);msg.innerHTML+=`<div class="ok">${diff>0.5?`Este método economiza ${brl(diff)} em juros em relação ao outro.`:diff<-0.5?`O outro método economizaria ${brl(-diff)} em juros. Toque nele para comparar.`:'Os dois métodos dão praticamente o mesmo resultado.'} Teste valores maiores e veja a data chegar mais perto.</div>`}
+  }else{$('lday').textContent='mais de 50 anos';$('lmes').textContent='—';$('ljur').textContent='—';$('lsub').textContent='Os juros estão maiores que os pagamentos.';msg.innerHTML+='<div class="warn">Nesse ritmo a dívida não acaba. Troque a dívida cara por uma mais barata ou negocie (capítulos 6 e 7) e simule de novo.</div>'}
+  draw(r.hist);
+}
+function draw(h){
+  const s=$('ch');const W=s.clientWidth||320,H=s.clientHeight||200;
+  if(!h){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".5" font-size="14">O gráfico aparece aqui</text>`;return}
+  const n=Math.min(h.length,121),hh=h.slice(0,n),mx=Math.max(...hh)||1,p=28;
+  const X=i=>p+i*(W-p-8)/Math.max(1,n-1),Y=v=>24+(H-p-24)*(1-v/mx);
+  const pts=hh.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+  s.innerHTML=`<line x1="${p}" y1="${H-p+8}" x2="${W-8}" y2="${H-p+8}" stroke="currentColor" opacity=".2"/><polygon points="${p},${Y(0)} ${pts} ${X(n-1)},${Y(0)}" fill="#17734A" opacity=".15"/><polyline points="${pts}" fill="none" stroke="#17734A" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(n-1)}" cy="${Y(hh[n-1])}" r="5" fill="#F2B705"/><text x="${p}" y="${H-6}" font-size="12" fill="currentColor" opacity=".6">hoje</text><text x="${W-8}" y="${H-6}" font-size="12" text-anchor="end" fill="currentColor" opacity=".6">mês ${n-1}</text><text x="${p}" y="14" font-size="12" fill="currentColor" opacity=".6">${brl(mx)}</text>`;
+}
+const fig=new ResizeObserver(()=>renderLib());fig.observe($('fig'));
+
+function renderOrc(){
+  let k=0;$('ob').innerHTML=ORC.map(([g,items])=>`<h3 style="margin-top:14px">${g}</h3>`+items.map(([n])=>{const id='o'+(k++);return `<label for="${id}">${n}</label><input id="${id}" data-o="${id}" inputmode="decimal" placeholder="0" value="${esc(S.o[id]||'')}">`}).join('')).join('');
+  calcOrc();
+}
+function calcOrc(){
+  let k=0,e=0,sa=0,dv=0;ORC.forEach(([g,items,inc])=>items.forEach(()=>{const v=num(S.o['o'+k]);if(inc)e+=v;else{sa+=v;if(g.startsWith('Dívidas'))dv+=v}k++}));
+  $('oe').textContent=brl(e);$('os').textContent=brl(sa);const so=e-sa;$('oso').textContent=brl(so);$('oso').style.color=so<0?'var(--red)':'var(--g)';
+  const m=$('omsg');m.innerHTML='';
+  if(e>0&&so<0)m.innerHTML='<div class="warn">Faltou dinheiro neste mês. Foco dos próximos 30 dias: cortar gastos e buscar renda extra (capítulo 3).</div>';
+  else if(e>0)m.innerHTML=`<div class="ok">Seu dinheiro de ataque é ${brl(so)} por mês.${dv/e>0.3?' Atenção: as dívidas passam de 30% da sua renda.':''}</div>`;
+}
+function renderCheck(){
+  $('cl').innerHTML=Object.entries(CHECK).map(([t,items],g)=>{const done=items.filter((_,i)=>S.c[g+'-'+i]).length,pc=Math.round(done*100/items.length);
+    return `<div class="card"><h2>${t}</h2><div class="bar"><i style="width:${pc}%"></i></div><p class="mut">${done} de ${items.length} feitos (${pc}%)</p>`+items.map(([w,txt],i)=>{const on=!!S.c[g+'-'+i];return `<button type="button" class="chk ${on?'on':''}" data-c="${g}-${i}" aria-pressed="${on}"><span class="box"></span><span>${w?`<span class="wk">${w}</span>`:''}${txt}</span></button>`}).join('')+'</div>'}).join('');
+}
+
+const TT={dividas:'Minhas dívidas',liberdade:'Dia da Liberdade',orcamento:'Orçamento',checklist:'Checklists'};
+function route(){let v=(location.hash||'').slice(1);if(v==='planilha')v='dividas';if(!TT[v])v='dividas';
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('ttl').textContent=TT[v];
+  if(v==='liberdade')renderLib();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+
+$('fd').addEventListener('submit',e=>{e.preventDefault();const d={n:$('dn').value.trim(),t:$('dt').value,v:num($('dv').value),r:num($('dj').value),mn:num($('dm').value),q:false};
+  if(!d.n||d.v<=0)return;S.d.push(d);save();e.target.reset();renderDebts();});
+$('dl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.x){if(b.dataset.armed){S.d.splice(+b.dataset.x,1);save();renderDebts()}else{b.dataset.armed=1;b.textContent='Confirmar?';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Apagar'}},3000)}}
+  if(b.dataset.q){const d=S.d[+b.dataset.q];d.q=!d.q;save();renderDebts()}});
+$('ex').addEventListener('click',()=>{S.d=[{n:'Banco X (exemplo)',t:'Cartão de crédito',v:2800,r:12,mn:350,q:false},{n:'Banco Z (exemplo)',t:'Cheque especial',v:900,r:8,mn:100,q:false},{n:'Loja Y (exemplo)',t:'Crediário / carnê',v:600,r:6,mn:120,q:false}];if(!S.b)S.b='800';save();renderDebts()});
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.m=b.dataset.m;save();renderDebts();renderLib()}));
+$('lb').addEventListener('input',e=>{S.b=e.target.value;save();renderLib()});
+$('ls').addEventListener('change',e=>{if(e.target.value){S.s=e.target.value;save();renderLib()}});
+$('ob').addEventListener('input',e=>{const id=e.target.dataset.o;if(id){S.o[id]=e.target.value;save();calcOrc()}});
+$('cl').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;S.c[b.dataset.c]=!S.c[b.dataset.c];save();renderCheck()});
+
+renderDebts();renderOrc();renderCheck();route();
+}
+</script>
+</body>
+</html>
